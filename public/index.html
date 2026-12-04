@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Connect | Private workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="authView" class="auth-shell">
+    <section class="brand-panel">
+      <div class="brand"><span class="brand-mark">S</span><span>secure<span class="brand-light">connect</span></span></div>
+      <div class="brand-copy">
+        <span class="eyebrow">PRIVATE. CONNECTED. IN CONTROL.</span>
+        <h1>Your work.<br><span>Your space.</span></h1>
+        <p>A secure workspace for your notes and conversations. Sign in and stay connected with your team in real time.</p>
+      </div>
+      <div class="feature-row"><span>✦ JWT protected</span><span>◉ Live chat</span><span>⌁ Private notes</span></div>
+      <div class="brand-foot">SECURE CONNECT PLATFORM <span>·</span> LAB 04</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">S</span><span>secure<span class="brand-light">connect</span></span></div>
+        <div class="auth-heading"><span class="eyebrow">WELCOME TO YOUR WORKSPACE</span><h2 id="authTitle">Sign in</h2><p id="authSubtitle">Enter your details to access your account.</p></div>
+        <div class="tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="signupTab">Create account</button></div>
+        <form id="authForm">
+          <div class="field signup-only hidden"><label for="username">Your name</label><input id="username" autocomplete="name" placeholder="e.g. Alex Morgan" /></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required /></div>
+          <button class="primary-btn" type="submit"><span id="submitText">Sign in securely</span><span>→</span></button>
+          <p id="authMessage" class="form-message" aria-live="polite"></p>
+        </form>
+        <div class="auth-note"><span class="lock">▣</span> Your account is protected with encrypted password hashing and JWT authentication.</div>
+      </div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>secure<span class="brand-light">connect</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="notes"><span>▤</span> My notes</button>
+        <button class="nav-link" data-page="chat"><span>◉</span> Live chat <i class="live-dot"></i></button>
+        <button class="nav-link admin-only hidden" data-page="admin"><span>⚙</span> Admin panel</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="secure-card"><span class="secure-icon">✦</span><strong>You're protected</strong><p>Your session is secured with JWT authentication.</p><span class="status-line"><i></i> Secure session active</span></div>
+        <button id="logoutBtn" class="logout-btn"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><div><span class="breadcrumb">Workspace /</span> <strong id="pageLabel">Overview</strong></div><div class="top-user"><span class="top-avatar" id="topAvatar">U</span><span><strong id="topName">User</strong><small id="topRole">Member</small></span></div></header>
+      <div class="page-content">
+        <section id="overviewPage" class="page">
+          <div class="welcome-row"><div><span class="eyebrow">YOUR PRIVATE WORKSPACE</span><h1>Good to see you, <span id="welcomeName">there</span>.</h1><p>Everything you need to stay organized and connected.</p></div><div class="date-chip" id="todayDate"></div></div>
+          <div class="stat-grid"><article class="stat-card"><div class="stat-icon purple">▤</div><span>YOUR NOTES</span><strong id="noteCount">0</strong><small>Private and protected</small></article><article class="stat-card"><div class="stat-icon green">◉</div><span>TEAM MEMBERS ONLINE</span><strong id="onlineCount">0</strong><small>Connected right now</small></article><article class="stat-card"><div class="stat-icon blue">⌁</div><span>ACCOUNT ROLE</span><strong id="roleValue">Member</strong><small>Access permissions</small></article></div>
+          <div class="section-heading"><div><h2>Quick actions</h2><p>Pick up where you left off.</p></div></div>
+          <div class="quick-grid"><button class="quick-card" data-go="notes"><span class="quick-icon purple">＋</span><strong>Create a note</strong><small>Capture an idea or reminder</small><b>→</b></button><button class="quick-card" data-go="chat"><span class="quick-icon green">◉</span><strong>Open team chat</strong><small>Talk with people in real time</small><b>→</b></button></div>
+          <div class="section-heading"><div><h2>Security status</h2><p>Your account security at a glance.</p></div></div>
+          <div class="security-strip"><span class="security-check">✓</span><div><strong>All systems secured</strong><p>Password hashing, signed JWT sessions and protected API routes are enabled.</p></div><span class="secure-pill">PROTECTED</span></div>
+        </section>
+
+        <section id="notesPage" class="page hidden">
+          <div class="page-intro"><div><span class="eyebrow">YOUR PERSONAL SPACE</span><h1>My notes</h1><p>Write it down. Keep it safe. Only you can access your notes.</p></div><button class="primary-btn compact" id="newNoteBtn">＋ New note</button></div>
+          <div id="noteEditor" class="editor-card hidden"><div class="editor-top"><h3 id="editorTitle">Create a note</h3><button class="icon-btn" id="closeEditor">✕</button></div><input id="noteTitle" placeholder="Give your note a title..." maxlength="100"/><textarea id="noteContent" placeholder="Start writing your thoughts..." rows="5"></textarea><div class="editor-actions"><span id="noteMessage" class="form-message"></span><button class="primary-btn compact" id="saveNoteBtn">Save note</button></div></div>
+          <div id="notesGrid" class="notes-grid"></div><div id="emptyNotes" class="empty-state"><span>▤</span><h3>No notes yet</h3><p>Create your first note and keep your ideas in one secure place.</p><button class="secondary-btn" id="emptyNewNote">Create your first note</button></div>
+        </section>
+
+        <section id="chatPage" class="page hidden">
+          <div class="page-intro"><div><span class="eyebrow">LIVE COMMUNICATION</span><h1>Team chat</h1><p>Instant, authenticated communication with your workspace.</p></div><span class="connected-pill"><i></i> Connected live</span></div>
+          <div class="chat-layout"><div class="chat-card"><div class="chat-header"><div><strong>General room</strong><small>Open conversation · Socket.IO</small></div><span class="room-badge"># GENERAL</span></div><div id="messages" class="messages"><div class="chat-placeholder">Messages will appear here when you connect.</div></div><div id="typingLine" class="typing-line"></div><form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="1000" placeholder="Write a message..." autocomplete="off"/><button type="submit" aria-label="Send message">↑</button></form></div>
+            <aside class="online-card"><div class="online-heading"><strong>Online now</strong><span id="onlineBadge">0</span></div><div id="onlineList" class="online-list"></div><div class="online-foot"><i></i> Live presence updates</div></aside></div>
+        </section>
+
+        <section id="adminPage" class="page hidden">
+          <div class="page-intro"><div><span class="eyebrow">ACCESS CONTROL</span><h1>Admin panel</h1><p>View registered workspace members. This endpoint requires the admin role.</p></div><span class="secure-pill">ADMIN ACCESS</span></div>
+          <div class="table-card"><div class="table-heading"><strong>Registered members</strong><span id="memberCount">0 members</span></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>EMAIL</th><th>ROLE</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
